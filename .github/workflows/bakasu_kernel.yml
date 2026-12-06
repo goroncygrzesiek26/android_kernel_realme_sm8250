@@ -32,6 +32,28 @@ jobs:
       run: |
         curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
 
+    - name: Configure BakaSU, SUSFS and NoMount
+      run: |
+        cat >> arch/arm64/configs/vendor/kona-perf_defconfig << 'EOF'
+
+        # BakaSU
+        CONFIG_KSU=y
+
+        # SUSFS v2.4.0
+        CONFIG_KSU_SUSFS=y
+        CONFIG_KSU_SUSFS_SUS_PATH=y
+        CONFIG_KSU_SUSFS_SUS_MOUNT=y
+        CONFIG_KSU_SUSFS_SUS_KSTAT=y
+        CONFIG_KSU_SUSFS_SPOOF_UNAME=y
+        CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y
+        CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y
+        CONFIG_KSU_SUSFS_OPEN_REDIRECT=y
+        CONFIG_KSU_SUSFS_SUS_MAP=y
+
+        # NoMount
+        CONFIG_NOMOUNT=y
+        EOF
+
     - name: Build & Package Kernel
       run: |
         echo "Cloning AnyKernel..."
