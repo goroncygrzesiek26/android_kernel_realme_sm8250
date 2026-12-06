@@ -1,4 +1,4 @@
-name: Build Aurora with BakaSU
+name: Build Runeblade with BakaSU
 
 on:
   push:
@@ -57,7 +57,7 @@ jobs:
     - name: Build & Package Kernel
       run: |
         echo "Cloning AnyKernel..."
-        git clone --filter=blob:none --depth=1 https://github.com/yassshhhhh15/AnyKernel3.git anykernel
+        git clone --filter=blob:none --depth=1 https://github.com/goroncygrzesiek26/AnyKernel3.git anykernel
 
         DT=$(date +"%Y%m%d-%H%M")
         CONFIG=vendor/kona-perf_defconfig
@@ -111,7 +111,7 @@ jobs:
           cp out/arch/arm64/boot/dtb anykernel/
 
           cd anykernel
-          zip -r9 Aurora-COS17-${DT}.zip *
+          zip -r9 Runeblade-COS17-${DT}.zip *
         }
 
         compile
@@ -120,5 +120,5 @@ jobs:
     - name: Upload flashable zip
       uses: actions/upload-artifact@v4
       with:
-        name: Aurora-COS17-BakaSU
+        name: Runeblade-COS17-BakaSU
         path: anykernel/*.zip
